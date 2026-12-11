@@ -1,0 +1,5 @@
+export default {
+  props: { rows: { type: Array, default: () => [] }, columns: { type: Array, default: () => [] }, actions: { type: Array, default: () => [] } },
+  emits: ['action'],
+  template: `<div class="table-responsive"><table class="table table-bordered table-sm bg-white align-middle"><thead class="table-light"><tr><th v-for="column in columns" :key="column">{{ column.replaceAll('_', ' ') }}</th><th v-if="actions.length">Actions</th></tr></thead><tbody><tr v-for="row in rows" :key="row.id || row.booking_id || row.evaluation_id"><td v-for="column in columns" :key="column">{{ row[column] ?? '—' }}</td><td v-if="actions.length"><div class="d-flex flex-wrap gap-1"><button v-for="action in actions" :key="action" class="btn btn-sm btn-outline-primary" @click="$emit('action', { action, row })">{{ action.replaceAll('_', ' ') }}</button></div></td></tr><tr v-if="!rows.length"><td :colspan="columns.length + (actions.length ? 1 : 0)" class="text-center text-muted">No records found.</td></tr></tbody></table></div>`
+};
